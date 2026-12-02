@@ -7,15 +7,15 @@
   "porzioni": 1,
   "tempi": {
     "preparazione": 3,
-    "cottura": 1.5,
+    "cottura": 1.6667,
     "riposo": 1
   },
   "difficolta": "facile",
   "cottura": {
     "metodo": "microonde",
-    "potenza": 800,
-    "durata": 1,
-    "durataMax": 1.5
+    "potenza": 700,
+    "durata": 1.1667,
+    "durataMax": 1.6667
   },
   "ingredienti": [
     { "nome": "Farina 00", "quantita": 30, "unita": "g" },
@@ -42,8 +42,8 @@
     },
     {
       "titolo": "Cuoci al microonde",
-      "testo": "Cuoci a 800 W per 60–90 secondi: la superficie deve essere asciutta ma ancora morbida al tatto.",
-      "timer": 75
+      "testo": "Cuoci a 700 W per 70–100 secondi: la superficie deve essere asciutta ma ancora morbida al tatto.",
+      "timer": 85
     },
     {
       "titolo": "Lascia riposare",
@@ -52,7 +52,7 @@
     }
   ],
   "note": [
-    "A 1000 W bastano 50–60 secondi.",
+    "Tempi per il mio microonde da 700 W. La ricetta originale è a 800 W per 60–90 secondi; a 1000 W bastano 50–60 secondi.",
     "Riempi la tazza solo a metà: in cottura l'impasto cresce molto."
   ],
   "varianti": [
