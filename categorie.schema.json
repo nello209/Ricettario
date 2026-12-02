@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "description": "Identificativo: è anche il nome della cartella in src/ricette/"
+      },
+      "nome": {
+        "type": "string",
+        "minLength": 1
+      },
+      "ordine": {
+        "type": "integer",
+        "minimum": -9007199254740991,
+        "maximum": 9007199254740991,
+        "description": "Posizione nella lista: numeri più piccoli vengono prima"
+      },
+      "colore": {
+        "type": "string",
+        "pattern": "^#[0-9a-fA-F]{6}$",
+        "description": "Colore d'accento della categoria"
+      },
+      "descrizione": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "nome",
+      "ordine",
+      "colore"
+    ],
+    "additionalProperties": false
+  }
+}

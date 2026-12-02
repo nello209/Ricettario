@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Ricettario</title>
+    <meta name="description" content="Le mie ricette, sempre a portata di mano, anche offline." />
+    <meta name="theme-color" content="#f1e4d0" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="./favicon.ico" sizes="48x48" />
+    <link rel="icon" href="./logo.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon-180x180.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Ricettario" />
+    <script>
+      // Applica il tema salvato prima del primo disegno, per evitare il lampo di colore.
+      try {
+        var t = localStorage.getItem('ricettario:tema');
+        if (t === 'chiaro' || t === 'scuro') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div class="sfondo" aria-hidden="true">
+      <span class="macchia m-zafferano"></span>
+      <span class="macchia m-pomodoro"></span>
+      <span class="macchia m-basilico"></span>
+      <span class="macchia m-cacao"></span>
+      <span class="macchia m-accento"></span>
+      <span class="grana"></span>
+    </div>
+    <div id="app"></div>
+    <div id="dock-timer" aria-live="polite"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

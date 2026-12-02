@@ -1,0 +1,44 @@
+[
+  {
+    "id": "antipasti",
+    "nome": "Antipasti",
+    "ordine": 10,
+    "colore": "#c4763a",
+    "descrizione": "Per cominciare, o per stuzzicare."
+  },
+  {
+    "id": "primi",
+    "nome": "Primi",
+    "ordine": 20,
+    "colore": "#d9a22c",
+    "descrizione": "Pasta, risotti, minestre."
+  },
+  {
+    "id": "secondi",
+    "nome": "Secondi",
+    "ordine": 30,
+    "colore": "#bf412c",
+    "descrizione": "Carne, pesce, uova e piatti forti."
+  },
+  {
+    "id": "contorni",
+    "nome": "Contorni",
+    "ordine": 40,
+    "colore": "#5d8c3e",
+    "descrizione": "Verdure e accompagnamenti."
+  },
+  {
+    "id": "dolci",
+    "nome": "Dolci",
+    "ordine": 50,
+    "colore": "#b4556a",
+    "descrizione": "Torte, biscotti, creme."
+  },
+  {
+    "id": "dolci-al-microonde",
+    "nome": "Dolci al microonde",
+    "ordine": 60,
+    "colore": "#8a5434",
+    "descrizione": "Pronti in pochi minuti, spesso in una tazza."
+  }
+]

@@ -1,0 +1,65 @@
+{
+  "$schema": "../../../ricetta.schema.json",
+  "titolo": "Mug cake al cioccolato",
+  "slug": "mug-cake-al-cioccolato",
+  "categoria": "dolci-al-microonde",
+  "descrizione": "Una tortina soffice e umida, cotta in tazza in poco più di un minuto. Il cuore di gocce di cioccolato resta fondente.",
+  "porzioni": 1,
+  "tempi": {
+    "preparazione": 3,
+    "cottura": 1.5,
+    "riposo": 1
+  },
+  "difficolta": "facile",
+  "cottura": {
+    "metodo": "microonde",
+    "potenza": 800,
+    "durata": 1,
+    "durataMax": 1.5
+  },
+  "ingredienti": [
+    { "nome": "Farina 00", "quantita": 30, "unita": "g" },
+    { "nome": "Cacao amaro", "quantita": 10, "unita": "g" },
+    { "nome": "Zucchero", "quantita": 25, "unita": "g" },
+    { "nome": "Lievito per dolci", "quantita": 0.25, "unita": "cucchiaino" },
+    { "nome": "Sale", "quantita": 1, "unita": "pizzico" },
+    { "nome": "Latte", "quantita": 60, "unita": "ml" },
+    { "nome": "Olio di semi", "quantita": 25, "unita": "ml" },
+    { "nome": "Gocce di cioccolato", "quantita": 15, "unita": "g" }
+  ],
+  "procedimento": [
+    {
+      "titolo": "Mescola i secchi",
+      "testo": "In una tazza da almeno 300 ml mescola con una forchetta farina, cacao, zucchero, lievito e sale."
+    },
+    {
+      "titolo": "Aggiungi i liquidi",
+      "testo": "Versa latte e olio e mescola bene fino a ottenere un impasto liscio, senza grumi. Raschia anche il fondo della tazza."
+    },
+    {
+      "titolo": "Il cuore di cioccolato",
+      "testo": "Spingi le gocce di cioccolato al centro dell'impasto."
+    },
+    {
+      "titolo": "Cuoci al microonde",
+      "testo": "Cuoci a 800 W per 60–90 secondi: la superficie deve essere asciutta ma ancora morbida al tatto.",
+      "timer": 75
+    },
+    {
+      "titolo": "Lascia riposare",
+      "testo": "Fai riposare 1 minuto prima di mangiarla: finisce di cuocere e si assesta.",
+      "timer": 60
+    }
+  ],
+  "note": [
+    "A 1000 W bastano 50–60 secondi.",
+    "Riempi la tazza solo a metà: in cottura l'impasto cresce molto."
+  ],
+  "varianti": [
+    "Sostituisci le gocce con un cucchiaino di crema spalmabile al centro.",
+    "Un pizzico di caffè solubile nei secchi rende il cioccolato più intenso."
+  ],
+  "conservazione": "Da mangiare subito, ancora tiepida: raffreddandosi indurisce.",
+  "tag": ["cioccolato", "veloce", "in tazza", "senza uova"],
+  "aggiunta": "2026-12-02"
+}

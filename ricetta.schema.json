@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "titolo": {
+      "type": "string",
+      "minLength": 1
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Deve coincidere con il nome del file, senza .json"
+    },
+    "categoria": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Id della categoria: deve coincidere con la cartella"
+    },
+    "descrizione": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 220,
+      "description": "Una o due frasi"
+    },
+    "porzioni": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50
+    },
+    "tempi": {
+      "type": "object",
+      "properties": {
+        "preparazione": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2880
+        },
+        "cottura": {
+          "description": "Se assente si usa la durata della cottura",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2880
+        },
+        "riposo": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2880
+        }
+      },
+      "required": [
+        "preparazione"
+      ],
+      "additionalProperties": false
+    },
+    "difficolta": {
+      "type": "string",
+      "enum": [
+        "facile",
+        "media",
+        "impegnativa"
+      ]
+    },
+    "cottura": {
+      "type": "object",
+      "properties": {
+        "metodo": {
+          "type": "string",
+          "enum": [
+            "forno statico",
+            "forno ventilato",
+            "microonde",
+            "fornello",
+            "friggitrice ad aria",
+            "nessuna"
+          ]
+        },
+        "temperatura": {
+          "description": "In °C (forno, friggitrice ad aria)",
+          "type": "number",
+          "minimum": 30,
+          "maximum": 300
+        },
+        "potenza": {
+          "description": "In W (microonde)",
+          "type": "number",
+          "minimum": 100,
+          "maximum": 1500
+        },
+        "durata": {
+          "description": "Durata della cottura in minuti (anche decimali: 1.5 = 90 s)",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2880
+        },
+        "durataMax": {
+          "description": "Se la durata è un intervallo, il valore massimo in minuti",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2880
+        }
+      },
+      "required": [
+        "metodo"
+      ],
+      "additionalProperties": false
+    },
+    "ingredienti": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quantita": {
+            "description": "Assente = quanto basta",
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "unita": {
+            "description": "Assente = numero di pezzi senza unità",
+            "type": "string",
+            "enum": [
+              "g",
+              "kg",
+              "ml",
+              "l",
+              "cucchiaio",
+              "cucchiaino",
+              "tazza",
+              "pizzico",
+              "pezzi",
+              "spicchio",
+              "foglia",
+              "fetta",
+              "q.b."
+            ]
+          },
+          "gruppo": {
+            "description": "Es. \"per la base\", \"per la crema\"",
+            "type": "string"
+          },
+          "nota": {
+            "description": "Es. \"a temperatura ambiente\"",
+            "type": "string"
+          }
+        },
+        "required": [
+          "nome"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "procedimento": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "titolo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "testo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "timer": {
+            "description": "Durata del timer in secondi",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "titolo",
+          "testo"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "note": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "varianti": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "conservazione": {
+      "type": "string"
+    },
+    "tag": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "aggiunta": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+      "description": "Data di aggiunta, AAAA-MM-GG"
+    },
+    "foto": {
+      "description": "Nome del file in public/foto, es. \"mug-cake.webp\"",
+      "type": "string"
+    }
+  },
+  "required": [
+    "titolo",
+    "slug",
+    "categoria",
+    "descrizione",
+    "porzioni",
+    "tempi",
+    "difficolta",
+    "cottura",
+    "ingredienti",
+    "procedimento",
+    "aggiunta"
+  ],
+  "additionalProperties": false
+}

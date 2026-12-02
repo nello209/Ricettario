@@ -1,0 +1,167 @@
+/* ——— Vetro smerigliato ——— */
+
+.vetro {
+  position: relative;
+  border-radius: var(--r, 22px);
+  border: 1px solid var(--vetro-bordo);
+  background:
+    radial-gradient(120% 70% at 50% -20%, light-dark(rgb(255 255 255 / 0.35), rgb(255 236 214 / 0.06)), transparent 60%),
+    linear-gradient(180deg, var(--vetro-fondo), var(--vetro-fondo-2));
+  -webkit-backdrop-filter: blur(22px) saturate(1.55);
+  backdrop-filter: blur(22px) saturate(1.55);
+  box-shadow:
+    inset 0 1px 0 0 var(--vetro-riflesso),
+    inset 0 -1px 0 0 light-dark(rgb(255 255 255 / 0.2), rgb(0 0 0 / 0.15)),
+    0 1px 2px var(--ombra-lieve),
+    0 22px 44px -22px var(--ombra);
+}
+
+/* Riflesso di luce sul bordo superiore, più intenso al centro. */
+.vetro::before {
+  content: '';
+  position: absolute;
+  inset: -1px -1px auto;
+  height: 1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 6%,
+    var(--vetro-riflesso) 30%,
+    light-dark(#fff, rgb(255 240 222 / 0.55)) 50%,
+    var(--vetro-riflesso) 70%,
+    transparent 94%
+  );
+}
+
+/* ——— Pulsanti ——— */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 44px;
+  padding: 0.55em 1.1em;
+  border-radius: 999px;
+  border: 1px solid var(--vetro-bordo);
+  background: var(--vetro-fondo);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: var(--testo);
+  font-weight: 580;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 var(--vetro-riflesso),
+    0 8px 18px -12px var(--ombra);
+}
+.btn:hover {
+  background: light-dark(rgb(255 252 247 / 0.78), rgb(70 50 40 / 0.6));
+}
+.btn.primario {
+  background: var(--accento-forte);
+  color: var(--su-accento);
+  border-color: transparent;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    0 12px 24px -14px color-mix(in srgb, var(--accento) 80%, black);
+}
+.btn.primario:hover {
+  background: color-mix(in oklab, var(--accento-forte) 88%, var(--contrasto));
+}
+.btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.btn .icona {
+  width: 20px;
+  height: 20px;
+}
+
+.btn-icona {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--testo);
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn-icona:hover,
+.btn-icona.attivo {
+  background: var(--vetro-fondo);
+  border-color: var(--vetro-bordo);
+}
+.btn-icona.piccolo {
+  width: 36px;
+  height: 36px;
+}
+.btn-icona.piccolo .icona {
+  width: 18px;
+  height: 18px;
+}
+.btn-icona.primario {
+  background: var(--accento-forte);
+  color: var(--su-accento);
+}
+
+.cuore[aria-pressed='false'] {
+  color: var(--testo-lieve);
+}
+.cuore[aria-pressed='true'],
+.btn-icona.attivo .i-cuore {
+  color: light-dark(#c8402a, #f07d62);
+}
+.cuore[aria-pressed='true'] .i-cuore path,
+.btn-icona.attivo .i-cuore path {
+  fill: currentColor;
+}
+
+.link-azione {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--testo-tenue);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.link-azione .icona {
+  width: 16px;
+  height: 16px;
+}
+.link-azione:hover {
+  color: var(--testo);
+}
+
+/* Tacche di difficoltà */
+.tacche {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+.tacche i {
+  width: 3px;
+  height: 6px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.25;
+}
+.tacche i:nth-child(2) {
+  height: 9px;
+}
+.tacche i:nth-child(3) {
+  height: 12px;
+}
+.tacche i.piena {
+  opacity: 1;
+}

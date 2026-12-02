@@ -1,0 +1,28 @@
+{
+  "name": "ricettario",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "valida": "tsx scripts/valida.ts",
+    "build": "tsx scripts/valida.ts && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "anteprima": "npm run build && vite preview",
+    "icone": "pwa-assets-generator"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource-variable/instrument-sans": "^5.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@vite-pwa/assets-generator": "^2.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vite-plugin-pwa": "^2.0.0",
+    "workbox-window": "^7.4.1"
+  }
+}

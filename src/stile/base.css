@@ -1,0 +1,252 @@
+/* ——— Token: tema chiaro e scuro con light-dark() ——— */
+
+@property --accento {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #c98a3a;
+}
+
+:root {
+  color-scheme: light dark;
+  --accento: #c98a3a;
+
+  --fondo: light-dark(#f1e4d0, #1c1511);
+  --contrasto: light-dark(#24150d, #fff3e4);
+  --testo: light-dark(#2b1d15, #f3e8d8);
+  --testo-tenue: light-dark(#6c5747, #bba995);
+  --testo-lieve: light-dark(#8e7967, #8f7d6b);
+  --linea: light-dark(rgb(84 52 30 / 0.14), rgb(255 236 214 / 0.11));
+  --campo: light-dark(rgb(255 252 247 / 0.6), rgb(0 0 0 / 0.22));
+
+  /* L'accento è un tono medio: lo scuriamo (chiaro) o schiariamo (scuro) per testo e pulsanti. */
+  --accento-forte: light-dark(
+    color-mix(in oklab, var(--accento) 72%, #24150d),
+    color-mix(in oklab, var(--accento) 52%, #fff3e4)
+  );
+  --su-accento: light-dark(#fff8ef, #1c1511);
+
+  --vetro-fondo: light-dark(rgb(255 250 243 / 0.55), rgb(52 37 29 / 0.5));
+  --vetro-fondo-2: light-dark(rgb(255 248 238 / 0.32), rgb(40 28 22 / 0.34));
+  --vetro-bordo: light-dark(rgb(255 255 255 / 0.66), rgb(255 232 205 / 0.13));
+  --vetro-riflesso: light-dark(rgb(255 255 255 / 0.95), rgb(255 236 212 / 0.3));
+  --ombra: light-dark(rgb(96 54 24 / 0.24), rgb(0 0 0 / 0.5));
+  --ombra-lieve: light-dark(rgb(96 54 24 / 0.08), rgb(0 0 0 / 0.25));
+
+  --m-pomodoro: light-dark(rgb(219 72 44 / 0.5), rgb(190 56 34 / 0.38));
+  --m-zafferano: light-dark(rgb(238 168 46 / 0.58), rgb(210 140 30 / 0.28));
+  --m-basilico: light-dark(rgb(92 142 66 / 0.42), rgb(70 120 50 / 0.3));
+  --m-cacao: light-dark(rgb(112 64 38 / 0.36), rgb(128 74 42 / 0.42));
+
+  --serif: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --sans: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  transition: --accento 1.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:root[data-theme='chiaro'] {
+  color-scheme: light;
+}
+:root[data-theme='scuro'] {
+  color-scheme: dark;
+}
+
+/* ——— Base ——— */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--fondo);
+  color: var(--testo);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+  font-weight: 560;
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+  font-variation-settings: 'SOFT' 50, 'WONK' 0;
+  text-wrap: balance;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+code {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 0.86em;
+  background: light-dark(rgb(84 52 30 / 0.08), rgb(255 236 214 / 0.08));
+  padding: 0.1em 0.35em;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accento) 35%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accento-forte);
+  outline-offset: 2px;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.icona {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+
+/* ——— Sfondo vivo: l'unica animazione dell'app ——— */
+
+.sfondo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--fondo);
+}
+
+/* Velo del colore di categoria su tutto lo sfondo. */
+.sfondo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accento);
+  opacity: 0;
+  transition: opacity 1.6s ease;
+}
+.sfondo[data-tinta='categoria']::before {
+  opacity: 0.12;
+}
+
+.macchia {
+  position: absolute;
+  width: var(--l, 70vmax);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--col), transparent);
+  will-change: transform;
+  animation: deriva var(--dur) ease-in-out infinite alternate;
+}
+
+.m-zafferano {
+  --col: var(--m-zafferano);
+  --dur: 96s;
+  --dx: 9vw;
+  --dy: 7vh;
+  top: -28vmax;
+  left: -22vmax;
+}
+.m-pomodoro {
+  --col: var(--m-pomodoro);
+  --dur: 124s;
+  --dx: -10vw;
+  --dy: -6vh;
+  --l: 74vmax;
+  bottom: -34vmax;
+  right: -28vmax;
+  animation-delay: -40s;
+}
+.m-basilico {
+  --col: var(--m-basilico);
+  --dur: 142s;
+  --dx: -7vw;
+  --dy: 10vh;
+  --l: 52vmax;
+  top: 18%;
+  right: -30vmax;
+  animation-delay: -70s;
+}
+.m-cacao {
+  --col: var(--m-cacao);
+  --dur: 112s;
+  --dx: 8vw;
+  --dy: -9vh;
+  --l: 60vmax;
+  bottom: -26vmax;
+  left: -26vmax;
+  animation-delay: -20s;
+}
+.m-accento {
+  --col: color-mix(in srgb, var(--accento) 62%, transparent);
+  --dur: 130s;
+  --dx: -6vw;
+  --dy: 6vh;
+  --l: 84vmax;
+  top: -30vmax;
+  left: 8vw;
+  opacity: 0;
+  transition: opacity 1.6s ease;
+}
+.sfondo[data-tinta='categoria'] .m-accento {
+  opacity: 1;
+}
+
+@keyframes deriva {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(var(--dx), var(--dy), 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(calc(var(--dx) * -0.6), calc(var(--dy) * 1.3), 0) scale(0.95);
+  }
+}
+
+/* Grana leggera, per togliere l'effetto "gradiente digitale". */
+.grana {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .22 0 0 0 0 .13 0 0 0 0 .07 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  .sfondo::before,
+  .m-accento {
+    transition: none;
+  }
+  .macchia {
+    animation: none;
+  }
+}
