@@ -11,9 +11,9 @@
   "difficolta": "facile",
   "cottura": {
     "metodo": "microonde",
-    "potenza": 700,
-    "durata": 1.1667,
-    "durataMax": 1.3333
+    "potenza": 800,
+    "durata": 1,
+    "durataMax": 1.1667
   },
   "ingredienti": [
     { "nome": "Uovo", "quantita": 1 },
@@ -27,12 +27,12 @@
     },
     {
       "titolo": "Cuoci al microonde",
-      "testo": "Cuoci a 700 W per 70–80 secondi: è pronta quando la superficie è gonfia e asciutta.",
-      "timer": 75
+      "testo": "Cuoci a 800 W per 60–70 secondi: è pronta quando la superficie è gonfia e asciutta.",
+      "timer": 65
     }
   ],
   "note": [
-    "Tempi per il mio microonde da 700 W. La ricetta originale indica 60–70 secondi a potenza piena."
+    "Se il tuo microonde è più potente di 800 W, controlla già dopo 50 secondi."
   ],
   "tag": ["nutella", "veloce", "in tazza", "3 ingredienti"],
   "aggiunta": "2026-12-02"
