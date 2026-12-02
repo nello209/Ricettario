@@ -9,8 +9,18 @@ l'app trova da sola tutti i file in `src/ricette/`.
    (es. `src/ricette/primi/pasta-al-pomodoro.json`).
 2. Compila i campi seguendo l'esempio qui sotto.
 3. Controlla con `npm run valida`.
-4. Con `npm run dev` acceso la pagina si aggiorna da sola. Per l'app installata serve una nuova
-   build (`npm run build`) pubblicata dove la ospiti.
+4. Con `npm run dev` acceso la pagina si aggiorna da sola.
+5. Per mandarla sul sito (https://nello209.github.io/Ricettario/) e quindi sul telefono:
+
+   ```
+   git add -A
+   git commit -m "Aggiunta pasta al pomodoro"
+   git push
+   ```
+
+   GitHub ricostruisce e pubblica l'app in circa un minuto. Se una ricetta non è valida la
+   pubblicazione si ferma e il sito resta com'era: lo vedi nella scheda **Actions** del repository.
+   L'app installata si aggiorna da sola la volta successiva che il telefono è online.
 
 > **Regole che il validatore controlla**
 > - `slug` = nome del file senza `.json` (solo minuscole, numeri e trattini).
