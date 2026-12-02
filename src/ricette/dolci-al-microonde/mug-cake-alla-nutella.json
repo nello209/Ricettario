@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../ricetta.schema.json",
+  "titolo": "Mug cake alla Nutella",
+  "slug": "mug-cake-alla-nutella",
+  "categoria": "dolci-al-microonde",
+  "descrizione": "La versione più semplice: tre ingredienti, una tazza e poco più di un minuto di microonde.",
+  "porzioni": 1,
+  "tempi": {
+    "preparazione": 2
+  },
+  "difficolta": "facile",
+  "cottura": {
+    "metodo": "microonde",
+    "potenza": 800,
+    "durata": 1,
+    "durataMax": 1.1667
+  },
+  "ingredienti": [
+    { "nome": "Uovo", "quantita": 1 },
+    { "nome": "Nutella", "quantita": 3, "unita": "cucchiaio" },
+    { "nome": "Farina", "quantita": 3, "unita": "cucchiaio" }
+  ],
+  "procedimento": [
+    {
+      "titolo": "Mescola tutto",
+      "testo": "In una tazza da almeno 300 ml sbatti l'uovo con una forchetta, poi aggiungi Nutella e farina e mescola bene fino a ottenere un impasto liscio."
+    },
+    {
+      "titolo": "Cuoci al microonde",
+      "testo": "Cuoci per 60–70 secondi: è pronta quando la superficie è gonfia e asciutta.",
+      "timer": 65
+    }
+  ],
+  "note": [
+    "Se il tuo microonde è più potente di 800 W, controlla già dopo 50 secondi."
+  ],
+  "tag": ["nutella", "veloce", "in tazza", "3 ingredienti"],
+  "aggiunta": "2026-12-02"
+}
